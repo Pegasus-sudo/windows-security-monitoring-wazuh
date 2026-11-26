@@ -28,9 +28,8 @@ This is a learning project conducted in a home lab, not a production deployment.
 | Wazuh Server IP | `192.168.56.103` |
 | Monitored Endpoint | Personal Windows 10 laptop |
 | Agent Name | `win-host-lab` |
-| Windows Edition (captured) | Windows 10 Pro, build `10.0.19045.6466` |
+| Windows Edition  | Windows 10 Pro, build `10.0.19045.6466` |
 | Wazuh Agent Version (captured) | `4.14.4` |
-| Wazuh Server Version | [TO CONFIRM: Not captured] |
 
 ### Time Configuration
 
@@ -182,8 +181,6 @@ The terminal evidence shows the following MITRE tags attached to the captured Wa
 | 60109 | T1098 | Account Manipulation |
 | 60154 | T1484 | Domain Policy Modification |
 | 60111 | T1098, T1531 | Account Manipulation; Account Access Removal |
-| 60110 | Not shown in captured output | [TO CONFIRM] |
-| 60160 | Not shown in captured output | [TO CONFIRM] |
 
 These are the tags shown in the captured Wazuh rule output. They should not be treated as a claim that the simulated activity itself necessarily represents each technique.
 
