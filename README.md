@@ -222,15 +222,11 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## 10. Evidence
 
-Screenshots are intended to be stored in the `evidence/` directory.
+Eight original JPG screenshots are currently stored in the [`evidence/` directory](evidence/).
 
-| Screenshot | Description |
-|---|---|
-| `alert-list.png` | Wazuh alert overview for `win-host-lab` |
-| `alert-4732.png` | Expanded alert showing Windows Event ID 4732 |
-| `alert-4625.png` | Expanded alert showing Windows Event ID 4625 |
+The files retain their uploaded names because their individual contents have not yet been visually reviewed and matched to specific test events. See the [evidence index](evidence/README.md) for the complete file list.
 
-The original screenshots have not yet been supplied for upload.
+No screenshot is described as proof of a specific event until its contents have been checked.
 
 ## 11. Cleanup
 
