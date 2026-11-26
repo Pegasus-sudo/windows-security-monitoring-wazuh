@@ -1,11 +1,27 @@
 # Evidence
 
-Add the original, unmodified lab screenshots to this directory:
+This directory contains eight JPG screenshots uploaded as supporting material for the Wazuh Windows security monitoring lab.
 
-- `alert-list.png` — Wazuh alert list for the `win-host-lab` endpoint.
-- `alert-4732.png` — expanded alert associated with Windows Event ID 4732.
-- `alert-4625.png` — expanded alert associated with Windows Event ID 4625.
+## Screenshot inventory
 
-These screenshots have not yet been supplied, so no placeholder images are included.
+| File | Review status |
+|---|---|
+| [Capture.JPG](Capture.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
+| [Capture 2.JPG](Capture%202.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
+| [Capture 3.JPG](Capture%203.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
+| [Capture 4.JPG](Capture%204.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
+| [Capture 5.JPG](Capture%205.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
+| [Capture 6.JPG](Capture%206.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
+| [Capture 7.JPG](Capture%207.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
+| [Capture 8.JPG](Capture%208.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
 
-Before uploading, review each screenshot and redact any credentials, tokens, personal Windows usernames, or personal computer names. Do not alter the technical evidence itself.
+## Review notes
+
+- The original filenames have been retained. They have not been renamed based on assumptions about screenshot contents.
+- The screenshots should be matched to the relevant test scenario only after the visible alert fields and event details have been checked.
+- Before public sharing, check for credentials, tokens, personal Windows usernames, computer names, and other private information.
+- Do not edit the underlying technical evidence. If sensitive information is present, keep a private original and create a carefully redacted sharing copy.
+
+## Suggested final organization
+
+After visual review, replace the generic filenames with descriptive names such as `alert-overview.jpg`, `failed-logon-event.jpg`, or `administrator-group-change.jpg` only where the screenshot clearly supports that description.
