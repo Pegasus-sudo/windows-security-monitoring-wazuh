@@ -1,27 +1,35 @@
 # Evidence
 
-This directory contains eight JPG screenshots uploaded as supporting material for the Wazuh Windows security monitoring lab.
+This directory contains the screenshots captured during the Wazuh home SOC lab. The filenames now describe the visible contents of each image.
 
-## Screenshot inventory
+## Screenshot index
 
-| File | Review status |
+| File | What it shows |
 |---|---|
-| [Capture.JPG](Capture.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
-| [Capture 2.JPG](Capture%202.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
-| [Capture 3.JPG](Capture%203.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
-| [Capture 4.JPG](Capture%204.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
-| [Capture 5.JPG](Capture%205.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
-| [Capture 6.JPG](Capture%206.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
-| [Capture 7.JPG](Capture%207.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
-| [Capture 8.JPG](Capture%208.JPG) | [TO CONFIRM: Screenshot contents not visually reviewed] |
+| [01-wazuh-overview.jpg](01-wazuh-overview.jpg) | Wazuh overview dashboard: agent status and last-24-hour alert severity totals |
+| [02-windows-agent-inventory.jpg](02-windows-agent-inventory.jpg) | Endpoint inventory showing `win-host-lab`, Windows 10 Pro, and Wazuh agent version 4.14.4 |
+| [03-failed-logon-query.jpg](03-failed-logon-query.jpg) | Threat Hunting query filtered for Windows Event ID 4625; six matching events |
+| [04-failed-logon-alerts.jpg](04-failed-logon-alerts.jpg) | Six failed-logon results for `win-host-lab`, rule 60122, level 5 |
+| [05-administrators-group-alert.jpg](05-administrators-group-alert.jpg) | Event ID 4732 result: Administrators Group Changed, rule 60154, level 12 |
+| [06-authentication-failure-dashboard.jpg](06-authentication-failure-dashboard.jpg) | Dashboard filtered for Event ID 4625: six total events, six authentication failures, zero successes |
+| [07-wazuh-rule-and-mitre-validation.jpg](07-wazuh-rule-and-mitre-validation.jpg) | Terminal output checking event counts and the MITRE tags attached to selected Wazuh rules |
+| [08-windows-event-correlation-and-sca-results.jpg](08-windows-event-correlation-and-sca-results.jpg) | Terminal output correlating Windows Event IDs with Wazuh rule IDs, timestamps, target account names, and the CIS SCA score |
 
-## Review notes
+## What the screenshots support
 
-- The original filenames have been retained. They have not been renamed based on assumptions about screenshot contents.
-- The screenshots should be matched to the relevant test scenario only after the visible alert fields and event details have been checked.
-- Before public sharing, check for credentials, tokens, personal Windows usernames, computer names, and other private information.
-- Do not edit the underlying technical evidence. If sensitive information is present, keep a private original and create a carefully redacted sharing copy.
+- The agent inventory shows one active Windows endpoint named `win-host-lab`. It reports Windows 10 Pro build `10.0.19045.6466` and Wazuh agent version `4.14.4`. This is the **agent** version; the Wazuh server version was not captured.
+- The failed-logon query returns six Event ID 4625 records. The alert list shows six level-5 alerts under rule 60122.
+- The administrator-group screenshot shows Event ID 4732 and rule 60154 at level 12. The terminal output also records Event ID 4733 under the same rule, supporting the observation that the rule fired for both membership addition and removal.
+- The terminal output records the following event/rule relationships: 4625 → 60122; 4728 → 60160; 4720 and 4722 → 60109; 4738 → 60110; 4732 and 4733 → 60154; 4729 → 60160; and 4726 → 60111.
+- The terminal output shows the MITRE tags recorded by the rules for 60122, 60109, 60154, and 60111. It does not show a MITRE tag for 60110 or 60160 in the captured output.
+- The SCA output identifies the CIS Microsoft Windows 10 Enterprise Benchmark v4.0.0 and a score below 30% (27).
 
-## Suggested final organization
+## Timestamp note
 
-After visual review, replace the generic filenames with descriptive names such as `alert-overview.jpg`, `failed-logon-event.jpg`, or `administrator-group-change.jpg` only where the screenshot clearly supports that description.
+The raw timestamps in the terminal output use the `+0000` offset (UTC). The Wazuh dashboard displayed the corresponding local times in UTC+5. The project README timeline uses UTC+5 and the date shown by that local conversion.
+
+## Privacy review
+
+The screenshots were visually reviewed. No password, API key, or access token is visible. The screenshots do show private lab-network IP addresses, the lab VM prompt `wazuh-user@wazuh-server`, and the test account names `labfake` and `labtest`. The IP addresses are private network addresses, not public endpoints. Review these details before reusing the screenshots outside this lab portfolio.
+
+The original image content has been preserved; only the filenames and repository paths were changed.
