@@ -28,13 +28,15 @@ This is a learning project conducted in a home lab, not a production deployment.
 | Wazuh Server IP | `192.168.56.103` |
 | Monitored Endpoint | Personal Windows 10 laptop |
 | Agent Name | `win-host-lab` |
-| Wazuh Version | [TO CONFIRM: Not recorded] |
+| Windows Edition (captured) | Windows 10 Pro, build `10.0.19045.6466` |
+| Wazuh Agent Version (captured) | `4.14.4` |
+| Wazuh Server Version | [TO CONFIRM: Not captured] |
 
 ### Time Configuration
 
-The Wazuh dashboard displayed timestamps in UTC+5.
+The terminal output stores event timestamps with the `+0000` offset (UTC). The Wazuh dashboard displayed local timestamps in UTC+5.
 
-The timeline below uses dashboard-displayed timestamps.
+The event timeline below is converted to UTC+5. The local date is 26 November 2026.
 
 ## 3. Test Scenarios
 
@@ -64,28 +66,28 @@ The following default Wazuh rules fired during the tests.
 
 | Rule ID | Level | Observed Description |
 |---|---:|---|
-| 60122 | 5 | Failed logon |
-| 60109 | 8 | Account created or enabled |
-| 60110 | 8 | Account changed |
-| 60154 | 12 | Administrators group changed |
-| 60111 | 8 | Account deleted |
+| 60122 | 5 | Logon Failure - Unknown user or bad password |
+| 60109 | 8 | User account enabled or created |
+| 60110 | 8 | User account changed |
+| 60154 | 12 | Administrators Group Changed |
+| 60111 | 8 | User account disabled or deleted |
 | 60160 | 5 | Domain Users Group Changed |
 
 ### Event Timeline
 
-The following timeline reflects the original dashboard observations. Individual timestamps and Windows Event ID associations have not been independently re-verified.
+The event relationships and timestamps below are visible in the terminal evidence. The raw timestamps were converted from UTC to UTC+5.
 
-| Time (UTC+5) | Windows Event ID | Wazuh Rule | Level | Activity |
-|---|---|---|---:|---|
-| 19:07:47–19:07:55 | 4625 x6 [TO CONFIRM] | 60122 | 5 | Failed logons for `labfake` |
-| 19:08:16.954 | 4728 [TO CONFIRM] | 60160 | 5 | Group membership addition |
-| 19:08:16.977 | 4720 [TO CONFIRM] | 60109 | 8 | Account creation |
-| 19:08:16.983 | 4722 [TO CONFIRM] | 60109 | 8 | Account enabled |
-| 19:08:16.996 and 19:08:17.015 | 4738 x2 [TO CONFIRM] | 60110 | 8 | Account changes |
-| 19:08:17.036 | 4732 [TO CONFIRM] | 60154 | 12 | Administrators group addition |
-| 19:08:22.134 | 4733 [TO CONFIRM] | 60154 | 12 | Administrators group removal |
-| 19:08:22.142 | 4729 [TO CONFIRM] | 60160 | 5 | Group membership removal |
-| 19:08:22.144 | 4726 [TO CONFIRM] | 60111 | 8 | Account deletion |
+| Time (UTC+5, 26 Nov 2026) | Windows Event ID | Wazuh Rule | Level | Activity |
+|---|---:|---:|---:|---|
+| 00:07:47.657–00:07:55.487 | 4625 x6 | 60122 | 5 | Six failed logons for `labfake` |
+| 00:08:16.954 | 4728 | 60160 | 5 | Group membership addition; target group reported as `None` |
+| 00:08:16.977 | 4720 | 60109 | 8 | Local account created |
+| 00:08:16.983 | 4722 | 60109 | 8 | Account enabled |
+| 00:08:16.996 and 00:08:17.015 | 4738 x2 | 60110 | 8 | Account changed |
+| 00:08:17.036 | 4732 | 60154 | 12 | Member added to Administrators |
+| 00:08:22.134 | 4733 | 60154 | 12 | Member removed from Administrators |
+| 00:08:22.142 | 4729 | 60160 | 5 | Group membership removal; target group reported as `None` |
+| 00:08:22.144 | 4726 | 60111 | 8 | Local account deleted |
 
 ### Detection Observations
 
@@ -102,7 +104,7 @@ The following timeline reflects the original dashboard observations. Individual 
 
 **Wazuh Rule:** 60122  
 **Level:** 5  
-**Windows Event ID:** 4625 [TO CONFIRM]
+**Windows Event ID:** 4625
 
 **Observed activity:**
 
@@ -172,29 +174,26 @@ The important observation is that analysts should examine the underlying event f
 
 ## 6. MITRE ATT&CK Mapping
 
-The following mappings were recorded in the original lab notes. They have not been independently verified.
+The terminal evidence shows the following MITRE tags attached to the captured Wazuh rules.
 
-| Wazuh Rule | Recorded Wazuh Tag | Status |
+| Wazuh Rule | MITRE Technique | Technique Name |
 |---|---|---|
-| 60122 | T1531 – Account Access Removal | [TO CONFIRM] |
-| 60109 | T1098 – Account Manipulation | [TO CONFIRM] |
-| 60154 | T1484 – Domain Policy Modification | [TO CONFIRM] |
-| 60111 | T1098 and T1531 | [TO CONFIRM] |
-| 60110 | Not recorded | [TO CONFIRM] |
-| 60160 | Not recorded | [TO CONFIRM] |
+| 60122 | T1531 | Account Access Removal |
+| 60109 | T1098 | Account Manipulation |
+| 60154 | T1484 | Domain Policy Modification |
+| 60111 | T1098, T1531 | Account Manipulation; Account Access Removal |
+| 60110 | Not shown in captured output | [TO CONFIRM] |
+| 60160 | Not shown in captured output | [TO CONFIRM] |
 
-Proposed mappings requiring independent verification:
+These are the tags shown in the captured Wazuh rule output. They should not be treated as a claim that the simulated activity itself necessarily represents each technique.
 
-- Brute Force (T1110) for the failed-logon scenario.
-- Create Account (T1136) for the local account creation scenario.
-
-These proposed mappings are not presented as confirmed detections.
+Possible analyst hypotheses such as T1110 (Brute Force) for failed logons and T1136 (Create Account) for local account creation are not confirmed mappings in this evidence.
 
 ## 7. Configuration Assessment
 
-A separate Wazuh Security Configuration Assessment was performed against a CIS Windows 10 benchmark.
+The terminal evidence shows a Wazuh Security Configuration Assessment result for the CIS Microsoft Windows 10 Enterprise Benchmark v4.0.0.
 
-**Reported score: 27%.**
+**Reported score: 27% (below 30%).**
 
 This result represents a configuration-hardening assessment of the personal Windows laptop.
 
@@ -219,14 +218,13 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 - No production environment was involved.
 - The tests cover only the specific activities documented here.
 - Detection of other variations was not evaluated.
+- The Wazuh server version was not captured; the endpoint screenshot shows agent version 4.14.4.
 
 ## 10. Evidence
 
-Eight original JPG screenshots are currently stored in the [`evidence/` directory](evidence/).
+The [evidence directory](evidence/) contains eight screenshots matched to their visible contents. Start with the [evidence index](evidence/README.md) for a description of each capture.
 
-The files retain their uploaded names because their individual contents have not yet been visually reviewed and matched to specific test events. See the [evidence index](evidence/README.md) for the complete file list.
-
-No screenshot is described as proof of a specific event until its contents have been checked.
+The screenshots show the Wazuh overview, Windows agent inventory, failed-logon results, administrator group alert, dashboard metrics, rule/MITRE output, and event correlation output.
 
 ## 11. Cleanup
 
