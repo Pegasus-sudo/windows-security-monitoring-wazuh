@@ -18,6 +18,7 @@ This directory contains the screenshots captured during the Wazuh home SOC lab. 
 ## What the screenshots support
 
 - The agent inventory shows one active Windows endpoint named `win-host-lab`. It reports Windows 10 Pro build `10.0.19045.6466` and Wazuh agent version `4.14.4`. This is the **agent** version; the Wazuh server version was not captured.
+- The overview screenshot shows 0 active and 2 disconnected agents, while the separate endpoint inventory shows 1 active agent. These are different dashboard snapshots and should not be interpreted as simultaneous status readings.
 - The failed-logon query returns six Event ID 4625 records. The alert list shows six level-5 alerts under rule 60122.
 - The administrator-group screenshot shows Event ID 4732 and rule 60154 at level 12. The terminal output also records Event ID 4733 under the same rule, supporting the observation that the rule fired for both membership addition and removal.
 - The terminal output records the following event/rule relationships: 4625 → 60122; 4728 → 60160; 4720 and 4722 → 60109; 4738 → 60110; 4732 and 4733 → 60154; 4729 → 60160; and 4726 → 60111.
